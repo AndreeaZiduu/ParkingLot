@@ -13,9 +13,12 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.parkinglot.lab4parkinglot1.common.CarDto;
 import org.parkinglot.lab4parkinglot1.common.UserDto;
 import org.parkinglot.lab4parkinglot1.ejb.CarsBean;
+import org.parkinglot.lab4parkinglot1.ejb.InvoiceBean;
 import org.parkinglot.lab4parkinglot1.ejb.UsersBean;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 @DeclareRoles({"READ_USERS", "WRITE_USERS"})
@@ -27,11 +30,32 @@ import java.util.List;
     @Inject
     private UsersBean usersBean;
 
+    @Inject
+    private InvoiceBean invoiceBean;
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         List<UserDto> users = usersBean.findAllUsers();
         request.setAttribute("users", users);
+
+        if(!invoiceBean.getUserIds().isEmpty()){
+            Collection<String> usernames = usersBean.findUsernamesByUserIds(invoiceBean.getUserIds());
+            request.setAttribute("invoices", usernames);
+        }
         request.getRequestDispatcher("/WEB-INF/pages/users.jsp").forward(request, response);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        String[] userIdsAsString = request.getParameterValues("user_ids");
+        if(userIdsAsString != null){
+            List<Long> userIds = new ArrayList<>();
+            for(String userIdAsString : userIdsAsString){
+                userIds.add(Long.parseLong(userIdAsString));
+            }
+            invoiceBean.getUserIds().addAll(userIds);
+        }
+        response.sendRedirect(request.getContextPath()+"/Users");
     }
 }
 
