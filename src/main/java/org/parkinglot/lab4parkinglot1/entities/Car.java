@@ -1,24 +1,15 @@
 package org.parkinglot.lab4parkinglot1.entities;
 
 import jakarta.persistence.*;
-
-import java.util.LinkedHashSet;
-import java.util.Set;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "cars")
 public class Car {
-    @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    @Column(name = "id", nullable = false)
     private Long id;
     private String licensePlate;
     private String ParkingSpot;
-
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "owner_id", nullable = false)
     private User owner;
-
     private CarPhoto photo;
 
     @OneToOne(mappedBy = "car", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
@@ -30,6 +21,8 @@ public class Car {
         this.photo = photo;
     }
 
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "owner_id", nullable = false)
     public User getOwner() {
         return owner;
     }
@@ -38,11 +31,14 @@ public class Car {
         this.owner = owner;
     }
 
+    @Size(min = 3, max=100)
+    @Column(unique=true, nullable=false, length=100)
     public String getParkingSpot() {
         return ParkingSpot;
     }
 
-
+    @Size(min = 3, max=100)
+    @Column(unique=true, nullable=false, length=100)
     public String getLicensePlate() {
         return licensePlate;
     }
@@ -55,6 +51,9 @@ public class Car {
         ParkingSpot = parkingSpot;
     }
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @Column(name = "id", nullable = false)
     public Long getId() {
         return id;
     }

@@ -9,7 +9,7 @@ import jakarta.persistence.TypedQuery;
 import org.parkinglot.lab4parkinglot1.common.UserDto;
 import org.parkinglot.lab4parkinglot1.entities.User;
 import org.parkinglot.lab4parkinglot1.entities.UserGroup;
-import org.parkinglot.lab4parkinglot1.servlets.Users;
+import org.parkinglot.lab4parkinglot1.servlets.users.Users;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -78,6 +78,30 @@ public class UsersBean {
                         .setParameter("userIds", userIds)
                         .getResultList();
         return usernames;
+    }
+
+    public UserDto findById(Long userId) {
+        LOG.info("findById");
+        try {
+            User user = entityManager.find(User.class, userId);
+            return new UserDto(
+                    user.getId(),
+                    user.getUsername(),
+                    user.getEmail()
+            );
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public void updateUser(Long userId, String username, String email, String password) {
+        LOG.info("updateUser");
+        User user = entityManager.find(User.class, userId);
+        user.setUsername(username);
+        user.setEmail(email);
+        if (password != null && !password.isEmpty()) {
+            user.setPassword(passwordBean.convertToSha256(password));
+        }
     }
 
 }

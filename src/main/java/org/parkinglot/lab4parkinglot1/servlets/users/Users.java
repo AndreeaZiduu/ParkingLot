@@ -1,4 +1,4 @@
-package org.parkinglot.lab4parkinglot1.servlets;
+package org.parkinglot.lab4parkinglot1.servlets.users;
 
 import jakarta.annotation.security.DeclareRoles;
 import jakarta.inject.Inject;
@@ -10,9 +10,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.parkinglot.lab4parkinglot1.common.CarDto;
 import org.parkinglot.lab4parkinglot1.common.UserDto;
-import org.parkinglot.lab4parkinglot1.ejb.CarsBean;
 import org.parkinglot.lab4parkinglot1.ejb.InvoiceBean;
 import org.parkinglot.lab4parkinglot1.ejb.UsersBean;
 
@@ -21,9 +19,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-@DeclareRoles({"READ_USERS", "WRITE_USERS"})
+@DeclareRoles({"READ_USERS", "WRITE_USERS", "INVOICING"})
 @ServletSecurity(value = @HttpConstraint(rolesAllowed = {"READ_USERS"}),
-        httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"WRITE_USERS"})})
+        httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"INVOICING"})})
 @WebServlet(name = "Users", value = "/Users")
     public class Users extends HttpServlet {
 
@@ -38,11 +36,12 @@ import java.util.List;
         List<UserDto> users = usersBean.findAllUsers();
         request.setAttribute("users", users);
 
-        if(!invoiceBean.getUserIds().isEmpty()){
-            Collection<String> usernames = usersBean.findUsernamesByUserIds(invoiceBean.getUserIds());
-            request.setAttribute("invoices", usernames);
-        }
-        request.getRequestDispatcher("/WEB-INF/pages/users.jsp").forward(request, response);
+            if(request.isUserInRole("INVOICING") && !invoiceBean.getUserIds().isEmpty()) {
+                Collection<String> usernames = usersBean.findUsernamesByUserIds(invoiceBean.getUserIds());
+                request.setAttribute("invoices", usernames);
+            }
+
+        request.getRequestDispatcher("/WEB-INF/pages/users/users.jsp").forward(request, response);
     }
 
     @Override

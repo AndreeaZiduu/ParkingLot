@@ -132,4 +132,14 @@ public class CarsBean {
         return new CarPhotoDto(photo.getId(), photo.getFilename(), photo.getFileType(), photo.getFileContent());
     }
 
+    public long countCars() {
+        LOG.info("countCars");
+        try {
+            return entityManager.createQuery("SELECT COUNT(c) FROM Car c", Long.class)
+                    .getSingleResult();
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
 }

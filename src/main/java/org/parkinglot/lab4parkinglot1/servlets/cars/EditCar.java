@@ -1,4 +1,4 @@
-package org.parkinglot.lab4parkinglot1.servlets;
+package org.parkinglot.lab4parkinglot1.servlets.cars;
 
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
@@ -8,7 +8,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.parkinglot.lab4parkinglot1.HelloServlet;
 import org.parkinglot.lab4parkinglot1.common.CarDto;
 import org.parkinglot.lab4parkinglot1.common.UserDto;
 import org.parkinglot.lab4parkinglot1.ejb.CarsBean;
@@ -36,7 +35,7 @@ public class EditCar extends HttpServlet {
         CarDto car = carsBean.findById(carId);
         request.setAttribute("car", car);
 
-        request.getRequestDispatcher("/WEB-INF/pages/addCar.jsp").forward(request,response);
+        request.getRequestDispatcher("/WEB-INF/pages/cars/addCar.jsp").forward(request,response);
     }
 
     @Override
