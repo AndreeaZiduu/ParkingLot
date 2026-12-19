@@ -3,4 +3,10 @@
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_1.xsd">
 
+    <scan>
+        <exclude name="org.parkinglot.lab4parkinglot1.ejb.InvoiceBean">
+            <if-system-property name="parkinglot.test" value="true"/>
+        </exclude>
+    </scan>
+
 </beans>

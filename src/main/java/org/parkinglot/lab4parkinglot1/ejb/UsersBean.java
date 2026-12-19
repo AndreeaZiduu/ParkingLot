@@ -9,7 +9,6 @@ import jakarta.persistence.TypedQuery;
 import org.parkinglot.lab4parkinglot1.common.UserDto;
 import org.parkinglot.lab4parkinglot1.entities.User;
 import org.parkinglot.lab4parkinglot1.entities.UserGroup;
-import org.parkinglot.lab4parkinglot1.servlets.users.Users;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -19,7 +18,7 @@ import java.util.logging.Logger;
 @Stateless
 public class UsersBean {
 
-    private static final Logger LOG = Logger.getLogger(Users.class.getName());
+    private static final Logger LOG = Logger.getLogger(UsersBean.class.getName());
 
     @Inject
     PasswordBean passwordBean;
